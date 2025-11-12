@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Temperature Converter</title>
+
+  <!-- Link external CSS -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <h2>🌡️ Temperature Converter</h2>
+
+    <!-- Conversion Type Options -->
+    <div class="options">
+      <label><input type="radio" name="unit" id="ftc"> °F to °C</label>
+      <label><input type="radio" name="unit" id="ctf"> °C to °F</label>
+    </div>
+
+    <!-- Input Field -->
+    <div class="input-section">
+      <button id="neg">+/-</button>
+      <input type="number" id="tempInput" placeholder="Enter value">
+      °<span id="unitLabel">F</span>
+    </div>
+
+    <!-- Action Buttons -->
+    <div class="buttons">
+      <button id="clear">Clear</button>
+      <button id="calc">Calculate</button>
+    </div>
+
+    <!-- Result Output -->
+    <input id="answer" readonly placeholder="Answer">
+  </div>
+
+  <!-- Link external JavaScript -->
+  <script src="script.js"></script>
+</body>
+</html>
