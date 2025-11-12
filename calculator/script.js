@@ -1,75 +1,49 @@
-document.addEventListener("DOMContentLoaded", () => {
-  const display = document.getElementById("display");
-  const buttons = document.querySelectorAll(".button");
-  const historyList = document.getElementById("history-list");
-  let history = [];
+// ===== Temperature Converter Script =====
 
-  buttons.forEach(button => {
-    button.addEventListener("click", () => {
-      const value = button.innerText;
+// Calculate button event
+document.getElementById("calc").addEventListener("click", () => {
+  const selected = document.querySelector('input[name="unit"]:checked');
 
-      if (value === "C") {
-        display.value = "";
-      } 
-      else if (value === "DEL") {
-        display.value = display.value.slice(0, -1);
-      } 
-      else if (value === "=") {
-        try {
-          const result = eval(display.value);
-          addToHistory(display.value, result);
-          display.value = result;
-        } catch {
-          display.value = "Error";
-        }
-      } 
-      else if (value === "√") {
-        display.value = Math.sqrt(parseFloat(display.value) || 0);
-      } 
-      else if (value === "x²") {
-        display.value = Math.pow(parseFloat(display.value) || 0, 2);
-      } 
-      else if (value === "1/x") {
-        display.value = 1 / (parseFloat(display.value) || 1);
-      }
-      else {
-        display.value += value;
-      }
-    });
-  });
+  if (selected) {
+    const id = selected.getAttribute("id");
+    const unitLabel = document.getElementById("unitLabel");
+    const ans = document.getElementById("answer");
+    const temp = Number(document.getElementById("tempInput").value);
 
-  // Keyboard input support
-  document.addEventListener("keydown", e => {
-    if (/[0-9+\-*/.%]/.test(e.key)) {
-      display.value += e.key;
-    } else if (e.key === "Enter") {
-      try {
-        const result = eval(display.value);
-        addToHistory(display.value, result);
-        display.value = result;
-      } catch {
-        display.value = "Error";
-      }
-    } else if (e.key === "Backspace") {
-      display.value = display.value.slice(0, -1);
-    } else if (e.key === "Escape") {
-      display.value = "";
+    // °F → °C
+    if (id === "ftc") {
+      unitLabel.textContent = "C";
+      const c = (temp - 32) / 1.8;
+      ans.value = `${c.toFixed(2)}°C`;
     }
-  });
-
-  // Function to add calculations to history
-  function addToHistory(expression, result) {
-    const entry = `${expression} = ${result}`;
-    history.unshift(entry);
-    updateHistoryUI();
+    // °C → °F
+    else if (id === "ctf") {
+      unitLabel.textContent = "F";
+      const f = (temp * 1.8) + 32;
+      ans.value = `${f.toFixed(2)}°F`;
+    }
+  } else {
+    alert("Please select conversion type!");
   }
+});
 
-  function updateHistoryUI() {
-    historyList.innerHTML = "";
-    history.slice(0, 10).forEach(item => {
-      const li = document.createElement("li");
-      li.textContent = item;
-      historyList.appendChild(li);
-    });
+// Clear button event
+document.getElementById("clear").addEventListener("click", () => {
+  // Uncheck both radio buttons
+  document.querySelectorAll('input[name="unit"]').forEach(radio => (radio.checked = false));
+
+  // Clear fields
+  document.getElementById("tempInput").value = "";
+  document.getElementById("answer").value = "";
+
+  // Reset label
+  document.getElementById("unitLabel").textContent = "F";
+});
+
+// +/- toggle button event
+document.getElementById("neg").addEventListener("click", () => {
+  const input = document.getElementById("tempInput");
+  if (input.value) {
+    input.value = -Number(input.value);
   }
 });
